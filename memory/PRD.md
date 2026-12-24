@@ -16,3 +16,4 @@
 - 2026-12-25: Daily Report: Print (A5) button on every slip next to Edit items -> opens SlipPreviewDialog with autoPrint (A5 portrait).
 - 2026-12-25: Print slip button moved to party header under TOTAL (one per slip when party has multiple dispatches).
 - 2026-12-25: Slip preview auto-fits whole slip on screen (CSS zoom on wrapper, no scroll). Slip print: B/W, A5 page border, 3mm outer margin, blank title while printing, Dispatched-by removed (preview+PDF).
+- 2026-12-25: Slip share PDF (email/WhatsApp) pure black & white + 3mm page border on every page (ledger_share._slip_page_border).

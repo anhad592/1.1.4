@@ -777,6 +777,16 @@ async def share_ledger_whatsapp(
 # =====================================================================
 # Dispatch Slip PDF + share helpers
 # =====================================================================
+def _slip_page_border(canvas, doc):
+    """Thick black border around the whole A5 page, 3mm in from the edge."""
+    w, h = doc.pagesize
+    canvas.saveState()
+    canvas.setStrokeColor(colors.black)
+    canvas.setLineWidth(1.5)
+    canvas.rect(3 * mm, 3 * mm, w - 6 * mm, h - 6 * mm)
+    canvas.restoreState()
+
+
 def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
     """Build a print-friendly PDF for a Dispatch Slip. Mirrors the
     HTML layout in DispatchLedger's Slip Preview Dialog.
@@ -843,14 +853,14 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
         fontName=DEFAULT_FONT_BOLD,
         fontSize=16,
         leading=20,
-        textColor=colors.HexColor("#0f172a"),
+        textColor=colors.black,
     )
     s_sub = ParagraphStyle(
         "s_sub",
         parent=styles["Normal"],
         fontSize=8.5,
         leading=11,
-        textColor=colors.HexColor("#64748b"),
+        textColor=colors.black,
     )
     s_meta_right = ParagraphStyle(
         "s_meta_right",
@@ -858,7 +868,7 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
         fontSize=9,
         leading=12,
         alignment=2,
-        textColor=colors.HexColor("#334155"),
+        textColor=colors.black,
     )
     s_lbl = ParagraphStyle(
         "s_lbl",
@@ -866,7 +876,7 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
         fontName=DEFAULT_FONT_BOLD,
         fontSize=7,
         leading=9,
-        textColor=colors.HexColor("#475569"),
+        textColor=colors.black,
     )
     s_lblv = ParagraphStyle(
         "s_lblv",
@@ -874,7 +884,7 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
         fontName=DEFAULT_FONT_BOLD,
         fontSize=11,
         leading=13,
-        textColor=colors.HexColor("#0f172a"),
+        textColor=colors.black,
     )
     s_lblv_r = ParagraphStyle(
         "s_lblv_r",
@@ -891,7 +901,7 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
         parent=styles["Normal"],
         fontSize=8,
         leading=10,
-        textColor=colors.HexColor("#334155"),
+        textColor=colors.black,
     )
     tbl_head = ParagraphStyle(
         "tbl_head",
@@ -899,14 +909,14 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
         fontName=DEFAULT_FONT_BOLD,
         fontSize=7.5,
         leading=10,
-        textColor=colors.HexColor("#334155"),
+        textColor=colors.black,
     )
     tbl_cell = ParagraphStyle(
         "tbl_cell",
         parent=styles["Normal"],
         fontSize=9,
         leading=11,
-        textColor=colors.HexColor("#0f172a"),
+        textColor=colors.black,
     )
     tbl_desc = ParagraphStyle(
         "tbl_desc",
@@ -914,7 +924,7 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
         fontName=DEFAULT_FONT_BOLD,
         fontSize=8.5,
         leading=10,
-        textColor=colors.HexColor("#0f172a"),
+        textColor=colors.black,
     )
 
     story: List[Any] = []
@@ -938,7 +948,7 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
     header_tbl.setStyle(
         TableStyle([
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("LINEBELOW", (0, 0), (-1, -1), 1.4, colors.HexColor("#0f172a")),
+            ("LINEBELOW", (0, 0), (-1, -1), 1.4, colors.black),
             ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
         ])
     )
@@ -1011,7 +1021,7 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
             Paragraph(f"<b>{_fmt_num(qty)}</b>", tbl_cell),
             Paragraph(f"<b>{_fmt_num(net)}</b>", tbl_cell),
             Paragraph(
-                f'<font color="#E65100"><b>{_fmt_num(line)}</b></font>',
+                f'<font color="#000000"><b>{_fmt_num(line)}</b></font>',
                 tbl_cell,
             ),
         ])
@@ -1033,7 +1043,7 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
         Paragraph(f"<b>{_fmt_num(total_pcs)}</b>", tbl_cell),
         "",
         Paragraph(
-            f'<font color="#E65100" size="11"><b>₹{_fmt_num(grand_total)}/-</b></font>',
+            f'<font color="#000000" size="11"><b>₹{_fmt_num(grand_total)}/-</b></font>',
             tbl_cell,
         ),
     ])
@@ -1042,8 +1052,8 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
     col_widths = ["*", 14 * mm, 18 * mm, 26 * mm]
     itbl = Table(data, colWidths=col_widths, repeatRows=1)
     row_style_cmds = [
-        ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#94a3b8")),
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f1f5f9")),
+        ("GRID", (0, 0), (-1, -1), 0.4, colors.black),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.white),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("LEFTPADDING", (0, 0), (-1, -1), 4),
         ("RIGHTPADDING", (0, 0), (-1, -1), 4),
@@ -1051,12 +1061,12 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
         ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
         ("ALIGN", (1, 0), (3, -1), "RIGHT"),
         # Grand total row highlight
-        ("BACKGROUND", (0, 1 + n_items + 2), (-1, 1 + n_items + 2), colors.HexColor("#fff7ed")),
-        ("LINEABOVE", (0, 1 + n_items + 2), (-1, 1 + n_items + 2), 1.2, colors.HexColor("#fdba74")),
+        ("BACKGROUND", (0, 1 + n_items + 2), (-1, 1 + n_items + 2), colors.white),
+        ("LINEABOVE", (0, 1 + n_items + 2), (-1, 1 + n_items + 2), 1.2, colors.black),
         # Total amount / GST rows – span first 3 cols for the label
         ("SPAN", (0, 1 + n_items), (2, 1 + n_items)),
         ("SPAN", (0, 1 + n_items + 1), (2, 1 + n_items + 1)),
-        ("BACKGROUND", (0, 1 + n_items), (-1, 1 + n_items + 1), colors.HexColor("#f8fafc")),
+        ("BACKGROUND", (0, 1 + n_items), (-1, 1 + n_items + 1), colors.white),
         ("ALIGN", (0, 1 + n_items), (2, 1 + n_items + 1), "LEFT"),
     ]
     itbl.setStyle(TableStyle(row_style_cmds))
@@ -1079,8 +1089,8 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
     )
     left_box.setStyle(
         TableStyle([
-            ("BOX", (0, 0), (-1, -1), 0.8, colors.HexColor("#94a3b8")),
-            ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#cbd5e1")),
+            ("BOX", (0, 0), (-1, -1), 0.8, colors.black),
+            ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.black),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
             ("LEFTPADDING", (0, 0), (-1, -1), 6),
             ("RIGHTPADDING", (0, 0), (-1, -1), 6),
@@ -1097,8 +1107,8 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
     )
     right_box.setStyle(
         TableStyle([
-            ("BOX", (0, 0), (-1, -1), 0.8, colors.HexColor("#94a3b8")),
-            ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#cbd5e1")),
+            ("BOX", (0, 0), (-1, -1), 0.8, colors.black),
+            ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.black),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
             ("LEFTPADDING", (0, 0), (-1, -1), 6),
             ("RIGHTPADDING", (0, 0), (-1, -1), 6),
@@ -1139,12 +1149,12 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
                 parent=styles["Normal"],
                 fontSize=9,
                 leading=12,
-                textColor=colors.HexColor("#334155"),
+                textColor=colors.black,
             ),
         )
     )
 
-    doc.build(story)
+    doc.build(story, onFirstPage=_slip_page_border, onLaterPages=_slip_page_border)
     return buf.getvalue()
 
 
