@@ -1066,7 +1066,7 @@ body { padding: 12mm; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI"
         </TabsContent>
       </Tabs>
 
-      <SlipPreviewDialog slipRow={slipView?.row} party={slipView?.party} onClose={() => setSlipView(null)} autoPrint />
+      <SlipPreviewDialog slipRow={slipView?.row} party={slipView?.party} onClose={() => setSlipView(null)} />
       <DispatchEditDialog
         open={!!editingDispatch}
         onOpenChange={(o) => { if (!o) setEditingDispatch(null); }}
