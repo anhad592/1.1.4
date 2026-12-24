@@ -180,7 +180,7 @@ def render_ledger_pdf(payload: Dict[str, Any]) -> bytes:
         fontName=DEFAULT_FONT_BOLD,
         fontSize=16,
         leading=20,
-        textColor=colors.HexColor("#0f172a"),
+        textColor=colors.black,
         alignment=2,  # right
     )
     h_meta = ParagraphStyle(
@@ -188,7 +188,7 @@ def render_ledger_pdf(payload: Dict[str, Any]) -> bytes:
         parent=styles["Normal"],
         fontSize=8.5,
         leading=11,
-        textColor=colors.HexColor("#334155"),
+        textColor=colors.black,
         alignment=2,
     )
     lbl = ParagraphStyle(
@@ -197,7 +197,7 @@ def render_ledger_pdf(payload: Dict[str, Any]) -> bytes:
         fontName=DEFAULT_FONT_BOLD,
         fontSize=7,
         leading=9,
-        textColor=colors.HexColor("#475569"),
+        textColor=colors.black,
     )
     lblv = ParagraphStyle(
         "lblv",
@@ -205,7 +205,7 @@ def render_ledger_pdf(payload: Dict[str, Any]) -> bytes:
         fontName=DEFAULT_FONT_BOLD,
         fontSize=10,
         leading=12,
-        textColor=colors.HexColor("#0f172a"),
+        textColor=colors.black,
     )
     tbl_head = ParagraphStyle(
         "tbl_head",
@@ -213,21 +213,21 @@ def render_ledger_pdf(payload: Dict[str, Any]) -> bytes:
         fontName=DEFAULT_FONT_BOLD,
         fontSize=7.5,
         leading=10,
-        textColor=colors.HexColor("#334155"),
+        textColor=colors.black,
     )
     tbl_cell = ParagraphStyle(
         "tbl_cell",
         parent=styles["Normal"],
         fontSize=8.5,
         leading=11,
-        textColor=colors.HexColor("#0f172a"),
+        textColor=colors.black,
     )
     tbl_note = ParagraphStyle(
         "tbl_note",
         parent=styles["Normal"],
         fontSize=7,
         leading=9,
-        textColor=colors.HexColor("#64748b"),
+        textColor=colors.black,
     )
 
     story: List[Any] = []
@@ -254,7 +254,7 @@ def render_ledger_pdf(payload: Dict[str, Any]) -> bytes:
     header_tbl.setStyle(
         TableStyle([
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("LINEBELOW", (0, 0), (-1, -1), 1.4, colors.HexColor("#0f172a")),
+            ("LINEBELOW", (0, 0), (-1, -1), 1.4, colors.black),
             ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
         ])
     )
@@ -285,15 +285,15 @@ def render_ledger_pdf(payload: Dict[str, Any]) -> bytes:
                         parent=styles["Normal"],
                         fontSize=8,
                         leading=10,
-                        textColor=colors.HexColor("#475569"),
+                        textColor=colors.black,
                     ),
                 )
             )
         party_tbl = Table([[lines]], colWidths=["*"])
         party_tbl.setStyle(
             TableStyle([
-                ("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#cbd5e1")),
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#f8fafc")),
+                ("BOX", (0, 0), (-1, -1), 0.6, colors.black),
+                ("BACKGROUND", (0, 0), (-1, -1), colors.white),
                 ("LEFTPADDING", (0, 0), (-1, -1), 8),
                 ("RIGHTPADDING", (0, 0), (-1, -1), 8),
                 ("TOPPADDING", (0, 0), (-1, -1), 6),
@@ -319,8 +319,8 @@ def render_ledger_pdf(payload: Dict[str, Any]) -> bytes:
     sum_tbl = Table([summary_row], colWidths=["*"] * 4)
     sum_tbl.setStyle(
         TableStyle([
-            ("BOX", (0, 0), (-1, -1), 0.4, colors.HexColor("#cbd5e1")),
-            ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#cbd5e1")),
+            ("BOX", (0, 0), (-1, -1), 0.4, colors.black),
+            ("INNERGRID", (0, 0), (-1, -1), 0.4, colors.black),
             ("LEFTPADDING", (0, 0), (-1, -1), 6),
             ("RIGHTPADDING", (0, 0), (-1, -1), 6),
             ("TOPPADDING", (0, 0), (-1, -1), 4),
@@ -407,15 +407,15 @@ def render_ledger_pdf(payload: Dict[str, Any]) -> bytes:
     col_widths = [22 * mm, "*", 28 * mm, 22 * mm, 22 * mm, 30 * mm]
     txn_tbl = Table(data, colWidths=col_widths, repeatRows=1)
     tbl_style_cmds = [
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#f1f5f9")),
-        ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#64748b")),
+        ("BACKGROUND", (0, 0), (-1, 0), colors.white),
+        ("GRID", (0, 0), (-1, -1), 0.4, colors.black),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("LEFTPADDING", (0, 0), (-1, -1), 4),
         ("RIGHTPADDING", (0, 0), (-1, -1), 4),
         ("TOPPADDING", (0, 0), (-1, -1), 4),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
         ("ALIGN", (3, 0), (5, -1), "RIGHT"),
-        ("BACKGROUND", (0, -1), (-1, -1), colors.HexColor("#f1f5f9")),
+        ("BACKGROUND", (0, -1), (-1, -1), colors.white),
         ("ALIGN", (0, -1), (2, -1), "RIGHT"),
         ("SPAN", (0, -1), (2, -1)),
     ]
@@ -436,7 +436,7 @@ def render_ledger_pdf(payload: Dict[str, Any]) -> bytes:
                     parent=styles["Normal"],
                     fontSize=9,
                     leading=11,
-                    textColor=colors.HexColor("#334155"),
+                    textColor=colors.black,
                 ),
             )
         )
@@ -453,7 +453,7 @@ def render_ledger_pdf(payload: Dict[str, Any]) -> bytes:
                     fontSize=9,
                     leading=12,
                     alignment=1,
-                    textColor=colors.HexColor("#334155"),
+                    textColor=colors.black,
                 ),
             ),
             Paragraph(
@@ -464,7 +464,7 @@ def render_ledger_pdf(payload: Dict[str, Any]) -> bytes:
                     fontSize=9,
                     leading=12,
                     alignment=1,
-                    textColor=colors.HexColor("#334155"),
+                    textColor=colors.black,
                 ),
             ),
         ]],
@@ -478,7 +478,7 @@ def render_ledger_pdf(payload: Dict[str, Any]) -> bytes:
     )
     story.append(sig_tbl)
 
-    doc.build(story)
+    doc.build(story, onFirstPage=_slip_page_border, onLaterPages=_slip_page_border)
     return buf.getvalue()
 
 

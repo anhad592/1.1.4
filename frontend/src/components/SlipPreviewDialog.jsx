@@ -33,6 +33,10 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
   const footRef = useRef(null);
   const fitRef = useRef(null);
   const [zoom, setZoom] = useState(1);
+  const [zoomed, setZoomed] = useState(false);
+  const zoomedRef = useRef(false);
+  zoomedRef.current = zoomed;
+  useEffect(() => { setZoomed(false); }, [slipRow]);
   useLayoutEffect(() => {
     if (!slipRow) return;
     const fit = () => {
@@ -40,9 +44,9 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
       if (!el) return;
       el.style.zoom = 1;
       const natural = el.scrollHeight;
-      const avail = window.innerHeight * 0.96 - (headRef.current?.offsetHeight || 0) - (footRef.current?.offsetHeight || 0) - 4;
+      const avail = window.innerHeight * 0.96 - (headRef.current?.offsetHeight || 0) - (footRef.current?.offsetHeight || 0) - 24;
       const z = natural > avail ? Math.max(0.35, avail / natural) : 1;
-      el.style.zoom = z;
+      el.style.zoom = zoomedRef.current ? 1 : z;
       setZoom(z);
     };
     const id = requestAnimationFrame(fit);
@@ -63,6 +67,11 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
               <DialogDescription className="text-xs text-slate-500">
                 Preview · Tap <span className="font-bold">Print</span> to save / print this slip.
                 Long-press a row in the ledger to Edit or Delete it instead.
+                {zoom < 1 && (
+                  <span className="block mt-1 font-bold text-[#E65100]" data-testid="slip-zoom-hint">
+                    {zoomed ? "Zoomed in — scroll to read, tap the slip to fit it again." : "Tap the slip to zoom in and read small text."}
+                  </span>
+                )}
               </DialogDescription>
             </DialogHeader>
             </div>
@@ -72,7 +81,15 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
               const isLudhianaSlip = /\bludhiana\b/.test(_hay);
               const billRequired = slipRow.raw.bill_amount_required !== false;
               return (
-              <div ref={fitRef} style={{ zoom }} className="shrink-0" data-testid="slip-fit-wrapper">
+              <div className={`flex-1 min-h-0 ${zoomed ? "overflow-auto" : "overflow-hidden"}`} data-testid="slip-scroll-box">
+              <div
+                ref={fitRef}
+                style={{ zoom: zoomed ? 1 : zoom }}
+                onClick={() => { if (zoom < 1) setZoomed((z) => !z); }}
+                className={`shrink-0 ${zoom < 1 ? (zoomed ? "cursor-zoom-out" : "cursor-zoom-in") : ""}`}
+                title={zoom < 1 ? (zoomed ? "Tap to fit whole slip" : "Tap to zoom in") : undefined}
+                data-testid="slip-fit-wrapper"
+              >
               <div id="slip-print-area" className="px-6 py-5 print-target bg-white">
                 {/* Slip header */}
                 <div className="flex items-start justify-between border-b-2 border-slate-900 pb-3 mb-3">
@@ -245,6 +262,7 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
                 <div className="mt-6 pt-3 border-t border-dashed border-slate-300 flex justify-between text-[10px] text-slate-500">
                   <div>Customer signature: ____________________</div>
                 </div>
+              </div>
               </div>
               </div>
               );

@@ -159,3 +159,26 @@ code {
     print-color-adjust: exact;
   }
 }
+
+/* Customer ledger print: pure black & white + page border on every page */
+@media print {
+  #ledger-print-area,
+  #ledger-print-area * {
+    color: #000 !important;
+    border-color: #000 !important;
+    background-color: #fff !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+  #print-portal:has(#ledger-print-area) {
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  #print-portal:has(#ledger-print-area)::before {
+    content: "";
+    position: fixed;
+    top: 3mm; left: 3mm; right: 3mm; bottom: 3mm;
+    border: 2px solid #000;
+    pointer-events: none;
+  }
+}
