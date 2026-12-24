@@ -77,9 +77,6 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
                   <div className="text-right">
                     <div className="text-[9px] uppercase tracking-wider text-slate-500 font-bold">Transport</div>
                     <div className="font-bold text-slate-900">{slipRow.raw.transport_name || party?.transport_name || "—"}</div>
-                    {slipRow.raw.dispatched_by && (
-                      <div className="text-[11px] text-slate-500 mt-1">Dispatched by · {slipRow.raw.dispatched_by}</div>
-                    )}
                   </div>
                 </div>
 

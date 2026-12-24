@@ -964,13 +964,6 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
         Paragraph("TRANSPORT", s_lbl_r),
         Paragraph(str(transport_name or "—"), s_lblv_r),
     ]
-    if dispatched_by:
-        transport_lines.append(
-            Paragraph(
-                f"Dispatched by · {dispatched_by}",
-                ParagraphStyle("dp_by", parent=s_note, alignment=2),
-            )
-        )
 
     party_tbl = Table(
         [[party_lines, transport_lines]],
