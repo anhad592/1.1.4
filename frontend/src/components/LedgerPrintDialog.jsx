@@ -81,7 +81,7 @@ export default function LedgerPrintDialog({
     pcs_total: pcsTotal !== null && pcsTotal !== undefined ? Number(pcsTotal) : null,
   });
 
-  const doPrint = () => printElement("ledger-print-area", "10mm");
+  const doPrint = () => printElement("ledger-print-area", "10mm", "A4 portrait");
 
   const openEmail = () => {
     setRecipientEmail((party?.email || "").trim());

@@ -47,6 +47,9 @@
   }
   body.printing-portal { overflow: visible !important; height: auto !important; }
   /* A5 dispatch slips: fit the 148mm page and tighten type */
+  #print-portal[data-page="a4"] { width: 210mm !important; box-sizing: border-box !important; }
+  #print-portal[data-page="a4"] table { width: 100% !important; }
+  #print-portal[data-page="a4"] tr { page-break-inside: avoid; }
   #print-portal[data-page="a5"] { width: 148mm !important; box-sizing: border-box !important; font-size: 10px !important; }
   #print-portal[data-page="a5"] #slip-print-area {
     padding: 5mm !important;
