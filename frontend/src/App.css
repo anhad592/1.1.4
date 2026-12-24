@@ -52,7 +52,7 @@
     padding: 5mm !important;
     border: 2px solid #000 !important;
     box-sizing: border-box !important;
-    min-height: 195mm !important;
+    min-height: 203mm !important;
   }
   #print-portal[data-page="a5"] table { width: 100% !important; font-size: 10px !important; }
   #print-portal[data-page="a5"] td, #print-portal[data-page="a5"] th { padding: 3px 5px !important; }

@@ -25,7 +25,7 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
   const [codes, setCodes] = useState({});
   useEffect(() => {
     if (!slipRow) return;
-    const done = () => { if (autoPrint) setTimeout(() => printElement("slip-print-area", "7mm", "A5 portrait"), 350); };
+    const done = () => { if (autoPrint) setTimeout(() => printElement("slip-print-area", "3mm", "A5 portrait"), 350); };
     api.get("/items/codes").then(({ data }) => setCodes(data || {})).catch(() => setCodes({})).finally(done);
   }, [slipRow, autoPrint]);
   return (
@@ -317,7 +317,7 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
                 );
               })()}
               <Button
-                onClick={() => printElement("slip-print-area", "7mm", "A5 portrait")}
+                onClick={() => printElement("slip-print-area", "3mm", "A5 portrait")}
                 data-testid="slip-print-btn"
                 className="bg-[#E65100] hover:bg-[#CC4800] text-white rounded-sm"
               >
