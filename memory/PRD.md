@@ -15,3 +15,4 @@
 - 2026-12-23: Customer ledger print/PDF (email/WhatsApp) shows item codes x qty under each sale row (via notes). Daily report print already has codes.
 - 2026-12-25: Daily Report: Print (A5) button on every slip next to Edit items -> opens SlipPreviewDialog with autoPrint (A5 portrait).
 - 2026-12-25: Print slip button moved to party header under TOTAL (one per slip when party has multiple dispatches).
+- 2026-12-25: Slip preview auto-fits whole slip on screen (CSS zoom on wrapper, no scroll). Slip print: B/W, A5 page border, 3mm outer margin, blank title while printing, Dispatched-by removed (preview+PDF).

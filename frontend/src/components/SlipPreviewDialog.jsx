@@ -1,5 +1,5 @@
 import { printElement } from "@/lib/print";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import { Button } from "@/components/ui/button";
 import {
@@ -28,12 +28,34 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
     const done = () => { if (autoPrint) setTimeout(() => printElement("slip-print-area", "3mm", "A5 portrait"), 350); };
     api.get("/items/codes").then(({ data }) => setCodes(data || {})).catch(() => setCodes({})).finally(done);
   }, [slipRow, autoPrint]);
+  // Fit the whole slip on screen (no scrolling): shrink it with CSS zoom.
+  const headRef = useRef(null);
+  const footRef = useRef(null);
+  const fitRef = useRef(null);
+  const [zoom, setZoom] = useState(1);
+  useLayoutEffect(() => {
+    if (!slipRow) return;
+    const fit = () => {
+      const el = fitRef.current;
+      if (!el) return;
+      el.style.zoom = 1;
+      const natural = el.scrollHeight;
+      const avail = window.innerHeight * 0.96 - (headRef.current?.offsetHeight || 0) - (footRef.current?.offsetHeight || 0) - 4;
+      const z = natural > avail ? Math.max(0.35, avail / natural) : 1;
+      el.style.zoom = z;
+      setZoom(z);
+    };
+    const id = requestAnimationFrame(fit);
+    window.addEventListener("resize", fit);
+    return () => { cancelAnimationFrame(id); window.removeEventListener("resize", fit); };
+  }, [slipRow, codes]);
   return (
         <Dialog open={!!slipRow} onOpenChange={(o) => { if (!o) onClose(); }}>
           <DialogContent
-            className="rounded-sm max-w-2xl max-h-[90vh] overflow-y-auto p-0"
+            className="rounded-sm max-w-2xl max-h-[96vh] overflow-hidden p-0 flex flex-col gap-0"
             data-testid="slip-preview-dialog"
           >
+            <div ref={headRef} className="shrink-0 no-print">
             <DialogHeader className="px-5 pt-5 pb-3 border-b border-slate-200 no-print">
               <DialogTitle className="font-heading flex items-center gap-2 text-slate-900">
                 <FileText className="w-5 h-5 text-[#E65100]" /> Dispatch Slip
@@ -43,12 +65,14 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
                 Long-press a row in the ledger to Edit or Delete it instead.
               </DialogDescription>
             </DialogHeader>
+            </div>
 
             {slipRow && (() => {
               const _hay = `${slipRow.raw.customer_city || ""} | ${party?.city || ""} | ${party?.location || ""} | ${party?.address || ""}`.toLowerCase();
               const isLudhianaSlip = /\bludhiana\b/.test(_hay);
               const billRequired = slipRow.raw.bill_amount_required !== false;
               return (
+              <div ref={fitRef} style={{ zoom }} className="shrink-0" data-testid="slip-fit-wrapper">
               <div id="slip-print-area" className="px-6 py-5 print-target bg-white">
                 {/* Slip header */}
                 <div className="flex items-start justify-between border-b-2 border-slate-900 pb-3 mb-3">
@@ -222,9 +246,11 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
                   <div>Customer signature: ____________________</div>
                 </div>
               </div>
+              </div>
               );
             })()}
 
+            <div ref={footRef} className="shrink-0 no-print">
             <DialogFooter className="px-5 py-3 border-t border-slate-200 bg-slate-50 no-print gap-2 flex-wrap sm:flex-nowrap">
               <Button
                 variant="outline"
@@ -321,6 +347,7 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
                 <Printer className="w-4 h-4 mr-1.5" /> Print
               </Button>
             </DialogFooter>
+            </div>
           </DialogContent>
         </Dialog>
   );
