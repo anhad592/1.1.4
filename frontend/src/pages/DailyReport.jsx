@@ -641,6 +641,22 @@ body { padding: 12mm; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI"
                       )}
                     </div>
                   </div>
+                  <div className="flex flex-col items-end gap-1 no-print shrink-0 self-center">
+                    {(g.dispatches || []).filter((d) => d.slip_no != null).map((d) => (
+                      <span
+                        key={d.id}
+                        role="button"
+                        tabIndex={0}
+                        onClick={(e) => { e.stopPropagation(); printSlip(d.slip_no); }}
+                        onKeyDown={(e) => { if (e.key === "Enter") { e.stopPropagation(); printSlip(d.slip_no); } }}
+                        title={`Print slip #${d.slip_no} (A5)`}
+                        data-testid={`group-print-slip-${d.slip_no}`}
+                        className="inline-flex items-center gap-1 h-7 px-2 rounded-sm border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                      >
+                        <Printer className="w-3.5 h-3.5" /> Print{(g.dispatches || []).length > 1 ? ` #${d.slip_no}` : " slip"}
+                      </span>
+                    ))}
+                  </div>
                   <div className="text-right shrink-0">
                     <div className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">
                       {isAdmin ? "Total" : "Pieces"}
@@ -656,22 +672,6 @@ body { padding: 12mm; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI"
                     )}
                     <div className="text-[10px] text-slate-500 font-mono-num">
                       {g.total_pcs} pcs · {g.dispatch_count} dispatch{g.dispatch_count > 1 ? "es" : ""}
-                    </div>
-                    <div className="mt-1.5 flex flex-wrap justify-end gap-1 no-print">
-                      {(g.dispatches || []).filter((d) => d.slip_no != null).map((d) => (
-                        <span
-                          key={d.id}
-                          role="button"
-                          tabIndex={0}
-                          onClick={(e) => { e.stopPropagation(); printSlip(d.slip_no); }}
-                          onKeyDown={(e) => { if (e.key === "Enter") { e.stopPropagation(); printSlip(d.slip_no); } }}
-                          title={`Print slip #${d.slip_no} (A5)`}
-                          data-testid={`group-print-slip-${d.slip_no}`}
-                          className="inline-flex items-center gap-1 h-7 px-2 rounded-sm border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer"
-                        >
-                          <Printer className="w-3.5 h-3.5" /> Print{(g.dispatches || []).length > 1 ? ` #${d.slip_no}` : " slip"}
-                        </span>
-                      ))}
                     </div>
                   </div>
                 </button>
