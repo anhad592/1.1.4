@@ -641,7 +641,7 @@ body { padding: 12mm; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI"
                       )}
                     </div>
                   </div>
-                  <div className="flex flex-col items-end gap-1 no-print shrink-0 self-center">
+                  <div className="flex flex-col items-end gap-1 no-print shrink-0 self-center mr-[4mm]">
                     {(g.dispatches || []).filter((d) => d.slip_no != null).map((d) => (
                       <span
                         key={d.id}
@@ -651,9 +651,9 @@ body { padding: 12mm; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI"
                         onKeyDown={(e) => { if (e.key === "Enter") { e.stopPropagation(); printSlip(d.slip_no); } }}
                         title={`Print slip #${d.slip_no} (A5)`}
                         data-testid={`group-print-slip-${d.slip_no}`}
-                        className="inline-flex items-center gap-1 h-[31px] px-[9px] rounded-sm border border-slate-300 bg-white text-[12px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                        className="inline-flex items-center gap-1 h-[34px] px-[10px] rounded-sm border border-slate-300 bg-white text-[13px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer"
                       >
-                        <Printer className="w-[15px] h-[15px]" /> Print{(g.dispatches || []).length > 1 ? ` #${d.slip_no}` : " slip"}
+                        <Printer className="w-[16.5px] h-[16.5px]" /> Print{(g.dispatches || []).length > 1 ? ` #${d.slip_no}` : " slip"}
                       </span>
                     ))}
                   </div>
