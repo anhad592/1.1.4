@@ -657,6 +657,22 @@ body { padding: 12mm; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI"
                     <div className="text-[10px] text-slate-500 font-mono-num">
                       {g.total_pcs} pcs · {g.dispatch_count} dispatch{g.dispatch_count > 1 ? "es" : ""}
                     </div>
+                    <div className="mt-1.5 flex flex-wrap justify-end gap-1 no-print">
+                      {(g.dispatches || []).filter((d) => d.slip_no != null).map((d) => (
+                        <span
+                          key={d.id}
+                          role="button"
+                          tabIndex={0}
+                          onClick={(e) => { e.stopPropagation(); printSlip(d.slip_no); }}
+                          onKeyDown={(e) => { if (e.key === "Enter") { e.stopPropagation(); printSlip(d.slip_no); } }}
+                          title={`Print slip #${d.slip_no} (A5)`}
+                          data-testid={`group-print-slip-${d.slip_no}`}
+                          className="inline-flex items-center gap-1 h-7 px-2 rounded-sm border border-slate-300 bg-white text-[11px] font-bold text-slate-700 hover:bg-slate-50 cursor-pointer"
+                        >
+                          <Printer className="w-3.5 h-3.5" /> Print{(g.dispatches || []).length > 1 ? ` #${d.slip_no}` : " slip"}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </button>
 
@@ -863,19 +879,7 @@ body { padding: 12mm; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI"
                                 </div>
                               )}
                             </div>
-                            <div className="sm:col-span-2 flex gap-1.5">
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                onClick={() => printSlip(dsp.slip_no)}
-                                disabled={dsp.slip_no == null}
-                                title="Print slip (A5)"
-                                data-testid={`report-dispatch-print-btn-${dsp.id}`}
-                                className="rounded-sm h-9 px-2.5 border-slate-300 shrink-0"
-                              >
-                                <Printer className="w-3.5 h-3.5" />
-                                <span className="ml-1 hidden xl:inline">Print</span>
-                              </Button>
+                            <div className="sm:col-span-2 flex">
                               <Button
                                 size="sm"
                                 variant="outline"
