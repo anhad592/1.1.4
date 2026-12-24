@@ -141,3 +141,21 @@ code {
         column-gap: inherit; row-gap: inherit; gap: inherit;
     }
 }
+
+/* Dispatch slip: pure black & white (screen preview + print) */
+#slip-print-area,
+#slip-print-area * {
+  color: #000 !important;
+  border-color: #000 !important;
+  background-color: #fff !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+@media print {
+  #slip-print-area,
+  #slip-print-area * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
