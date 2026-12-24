@@ -17,7 +17,11 @@ export function printElement(id, padding = "12mm", pageSize = null) {
     document.head.appendChild(pageStyle);
   }
   document.body.classList.add("printing-portal");
+  // Browser print headers show the page title + URL; blank the title while printing.
+  const oldTitle = document.title;
+  document.title = "\u200B";
   const cleanup = () => {
+    document.title = oldTitle;
     document.body.classList.remove("printing-portal");
     portal.remove();
     pageStyle && pageStyle.remove();
