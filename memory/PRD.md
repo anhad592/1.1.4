@@ -13,3 +13,4 @@
 - 2026-12-23: Item codes shown in Daily Report lines ([CODE] name) and under each Dispatch row in Dispatch Ledger (CODE xqty). Orders search = customer name only. Not run through testing agent (user asked).
 - 2026-12-23: Dispatch Ledger + Vendor Ledger accounting period default From = 2026-04-01, To = today (slip lookup too).
 - 2026-12-23: Customer ledger print/PDF (email/WhatsApp) shows item codes x qty under each sale row (via notes). Daily report print already has codes.
+- 2026-12-25: Daily Report: Print (A5) button on every slip next to Edit items -> opens SlipPreviewDialog with autoPrint (A5 portrait).

@@ -21,12 +21,13 @@ function fmtDateOnly(iso) {
 }
 
 // Printable dispatch slip preview. slipRow = { id, when, raw: dispatch }, party = customer.
-export default function SlipPreviewDialog({ slipRow, party, onClose }) {
+export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint = false }) {
   const [codes, setCodes] = useState({});
   useEffect(() => {
     if (!slipRow) return;
-    api.get("/items/codes").then(({ data }) => setCodes(data || {})).catch(() => setCodes({}));
-  }, [slipRow]);
+    const done = () => { if (autoPrint) setTimeout(() => printElement("slip-print-area", "7mm", "A5 portrait"), 350); };
+    api.get("/items/codes").then(({ data }) => setCodes(data || {})).catch(() => setCodes({})).finally(done);
+  }, [slipRow, autoPrint]);
   return (
         <Dialog open={!!slipRow} onOpenChange={(o) => { if (!o) onClose(); }}>
           <DialogContent
